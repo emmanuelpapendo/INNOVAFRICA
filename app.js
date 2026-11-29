@@ -248,5 +248,113 @@ function initializeInnovafrica() {
   });
 
   console.log("INNOVAFRICA connecté à Supabase.");
+   
+  // =====================================
+  // INNOVAFRICA - PUBLICATIONS SUPABASE
+  // =====================================
+
+  async function loadPosts() {
+    const feed = document.getElementById("feed");
+    if (!feed) return;
+
+    const { data, error } = await client
+      .from("posts")
+      .select("id, user_id, content, created_at")
+      .eq("visibility", "public")
+      .order("created_at", { ascending: false });
+
+    if (error) {
+      console.error("Erreur de chargement :", error.message);
+      return;
+    }
+
+    feed.replaceChildren();
+
+    if (!data || data.length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "panel notice";
+      empty.textContent = "Aucune publication pour le moment. Soyez le premier à partager une idée !";
+      feed.appendChild(empty);
+      return;
+    }
+
+    data.forEach(post => {
+      const article = document.createElement("article");
+      article.className = "panel post";
+
+      const head = document.createElement("div");
+      head.className = "post-head";
+
+      const avatar = document.createElement("div");
+      avatar.className = "post-avatar";
+      avatar.textContent = "IN";
+
+      const author = document.createElement("div");
+
+      const name = document.createElement("div");
+      name.className = "post-author";
+      name.textContent = "Membre INNOVAFRICA";
+
+      const date = document.createElement("div");
+      date.className = "small";
+      date.textContent = new Date(post.created_at).toLocaleString("fr-FR");
+
+      author.append(name, date);
+      head.append(avatar, author);
+
+      const content = document.createElement("div");
+      content.className = "post-content";
+      content.textContent = post.content;
+
+      article.append(head, content);
+      feed.appendChild(article);
+    });
+  }
+
+  // Publier réellement dans Supabase
+  window.publishPost = async function() {
+    const input = document.getElementById("postText");
+    const content = input.value.trim();
+
+    if (!content) {
+      alert("Écris quelque chose avant de publier.");
+      return;
+    }
+
+    const { data: userData, error: userError } =
+      await client.auth.getUser();
+
+    if (userError || !userData.user) {
+      alert("Connecte-toi pour publier sur INNOVAFRICA.");
+      openAuth();
+      return;
+    }
+
+    const { error } = await client.from("posts").insert({
+      user_id: userData.user.id,
+      content: content,
+      visibility: "public"
+    });
+
+    if (error) {
+      alert("Erreur : " + error.message);
+      return;
+    }
+
+    input.value = "";
+    alert("Publication enregistrée avec succès !");
+    await loadPosts();
+  };
+
+  // Charger les publications au démarrage
+  loadPosts();
+
+  // Actualiser après une connexion
+  client.auth.onAuthStateChange((event, session) => {
+    if (event === "SIGNED_IN" || event === "SIGNED_OUT") {
+      setTimeout(loadPosts, 300);
+    }
+  });
+     
 }
 
