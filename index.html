@@ -1,1 +1,448 @@
 
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071b35">
+<title>INNOVAFRICA | Connect. Innovate. Build.</title>
+
+<style>
+:root {
+  --navy:#071b35;
+  --green:#12b886;
+  --light:#f3f6fa;
+  --white:#ffffff;
+  --text:#172b45;
+  --muted:#77869a;
+  --border:#e5ebf2;
+}
+* {box-sizing:border-box;margin:0;padding:0}
+body {
+  font-family:Arial,sans-serif;
+  background:var(--light);
+  color:var(--text);
+}
+header {
+  background:var(--navy);
+  color:white;
+  position:sticky;
+  top:0;
+  z-index:10;
+  padding:13px 5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+}
+.logo {font-size:23px;font-weight:800;letter-spacing:1px}
+.logo span {color:var(--green)}
+.tagline {font-size:10px;color:#b9c9dc;margin-top:4px}
+.search {
+  width:32%;
+  padding:11px 15px;
+  border:0;
+  border-radius:25px;
+  background:#18314e;
+  color:white;
+  outline:none;
+}
+.search::placeholder {color:#b9c9dc}
+.header-btn {
+  background:var(--green);
+  color:white;
+  border:0;
+  border-radius:22px;
+  padding:11px 17px;
+  font-weight:bold;
+  cursor:pointer;
+}
+.layout {
+  max-width:1250px;
+  margin:25px auto;
+  padding:0 16px;
+  display:grid;
+  grid-template-columns:230px minmax(0,1fr) 260px;
+  gap:20px;
+}
+.panel {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:18px;
+  margin-bottom:16px;
+}
+.profile-cover {
+  height:75px;
+  background:linear-gradient(120deg,#071b35,#126b62);
+  border-radius:9px;
+}
+.avatar {
+  width:55px;height:55px;
+  border-radius:50%;
+  background:#dff8ef;
+  color:#087c59;
+  display:grid;
+  place-items:center;
+  font-size:22px;
+  font-weight:bold;
+  border:3px solid white;
+  margin-top:-27px;
+}
+.profile-name {font-weight:bold;margin-top:8px}
+.small {font-size:12px;color:var(--muted);margin-top:5px}
+.menu {list-style:none;margin-top:20px}
+.menu li {
+  padding:12px 9px;
+  border-radius:8px;
+  cursor:pointer;
+  font-size:14px;
+  margin:3px 0;
+}
+.menu li:hover,.menu li.active {
+  background:#e8f8f2;
+  color:#07875e;
+  font-weight:bold;
+}
+.section-title {
+  font-size:17px;
+  font-weight:750;
+  margin-bottom:14px;
+}
+.welcome {
+  background:linear-gradient(120deg,#071b35,#105b54);
+  color:white;
+  border-radius:14px;
+  padding:25px;
+  margin-bottom:18px;
+}
+.welcome h1 {font-size:25px;margin-bottom:9px}
+.welcome p {font-size:13px;color:#d5e5e7;line-height:1.6}
+.welcome strong {color:#5be0ae}
+.composer textarea {
+  width:100%;
+  border:1px solid var(--border);
+  background:#f8fafc;
+  border-radius:10px;
+  padding:14px;
+  resize:vertical;
+  min-height:85px;
+  outline:none;
+  font:inherit;
+}
+.composer-bottom {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-top:12px;
+  gap:10px;
+}
+.primary {
+  border:0;
+  background:var(--green);
+  color:white;
+  padding:11px 19px;
+  border-radius:8px;
+  font-weight:bold;
+  cursor:pointer;
+}
+.post {margin-bottom:15px}
+.post-head {display:flex;align-items:center;gap:10px}
+.post-avatar {
+  width:42px;height:42px;border-radius:50%;
+  background:#e5f3ef;color:#087c59;
+  display:grid;place-items:center;font-weight:bold;
+}
+.post-author {font-weight:bold;font-size:14px}
+.post-content {font-size:14px;line-height:1.7;margin:15px 0}
+.post-actions {
+  display:flex;gap:20px;
+  border-top:1px solid var(--border);
+  padding-top:12px;
+}
+.action {
+  border:0;background:none;
+  color:var(--muted);
+  cursor:pointer;font-size:13px;
+}
+.action:hover {color:var(--green)}
+.project-card {
+  border:1px solid var(--border);
+  padding:13px;
+  border-radius:10px;
+  margin-bottom:12px;
+}
+.project-card h3 {font-size:14px;margin-bottom:7px}
+.project-card p {font-size:12px;color:var(--muted);line-height:1.5}
+.tag {
+  display:inline-block;
+  background:#e6f8f1;
+  color:#07875e;
+  font-size:10px;
+  padding:5px 8px;
+  border-radius:20px;
+  margin-top:9px;
+}
+.right-title {font-size:14px;font-weight:bold;margin-bottom:13px}
+.opportunity {
+  padding:12px 0;
+  border-bottom:1px solid var(--border);
+}
+.opportunity:last-child {border:0}
+.opportunity strong {font-size:13px}
+.opportunity p {font-size:11px;color:var(--muted);margin-top:5px}
+.footer {text-align:center;color:var(--muted);font-size:11px;padding:20px}
+.hidden {display:none}
+.notice {
+  text-align:center;padding:35px 15px;
+  color:var(--muted);font-size:14px;
+}
+@media(max-width:900px) {
+  .layout {grid-template-columns:190px minmax(0,1fr)}
+  .right {display:none}
+}
+@media(max-width:600px) {
+  header {padding:12px;flex-wrap:wrap}
+  .logo {font-size:20px}
+  .search {order:3;width:100%}
+  .header-btn {font-size:12px;padding:9px 12px}
+  .layout {display:block;margin:14px auto;padding:0 10px}
+  .left {display:none}
+  .welcome {padding:20px}
+  .welcome h1 {font-size:21px}
+  .panel {padding:14px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div>
+    <div class="logo">INNOVA<span>FRICA</span></div>
+    <div class="tagline">CONNECT • INNOVATE • BUILD</div>
+  </div>
+  <input class="search" id="search" placeholder="Rechercher des projets, idées...">
+  <button class="header-btn" onclick="showMessage('Bienvenue sur INNOVAFRICA !')">
+    Rejoindre
+  </button>
+</header>
+
+<div class="layout">
+
+<!-- MENU GAUCHE -->
+<aside class="left">
+  <div class="panel">
+    <div class="profile-cover"></div>
+    <div class="avatar">I</div>
+    <div class="profile-name">Bienvenue sur INNOVAFRICA</div>
+    <div class="small">Le réseau des bâtisseurs de demain.</div>
+    <ul class="menu">
+      <li class="active" onclick="navigate('Accueil',this)">🏠 Accueil</li>
+      <li onclick="navigate('Projets',this)">💡 Projets</li>
+      <li onclick="navigate('Match',this)">🤝 Innovafrica Match</li>
+      <li onclick="navigate('Réseau',this)">🌍 Mon réseau</li>
+      <li onclick="navigate('Messages',this)">✉️ Messages</li>
+      <li onclick="navigate('Opportunités',this)">🚀 Opportunités</li>
+      <li onclick="navigate('Directs',this)">📹 Innovafrica Live</li>
+      <li onclick="navigate('Profil',this)">👤 Mon profil</li>
+    </ul>
+  </div>
+</aside>
+
+<!-- CONTENU CENTRAL -->
+<main>
+  <section class="welcome">
+    <h1>Les grandes idées méritent un monde. 🌍</h1>
+    <p>
+      Découvrez les innovations africaines, rencontrez des investisseurs
+      et transformez vos idées en réalisations.
+      <br><strong>Bienvenue dans votre communauté.</strong>
+    </p>
+  </section>
+
+  <section class="panel composer">
+    <div class="section-title">Partager une idée avec le réseau</div>
+    <textarea id="postText" placeholder="Qu'aimeriez-vous partager aujourd'hui ?"></textarea>
+    <div class="composer-bottom">
+      <span class="small">💡 Vos idées peuvent changer l'Afrique.</span>
+      <button class="primary" onclick="publishPost()">Publier</button>
+    </div>
+  </section>
+
+  <div id="feed">
+    <article class="panel post">
+      <div class="post-head">
+        <div class="post-avatar">IA</div>
+        <div>
+          <div class="post-author">INNOVAFRICA</div>
+          <div class="small">Publication officielle · Aujourd'hui</div>
+        </div>
+      </div>
+      <div class="post-content">
+        Bienvenue sur INNOVAFRICA ! Ici, les entrepreneurs, les innovateurs,
+        les investisseurs et les passionnés de développement se rencontrent.
+        Ensemble, construisons l'avenir de l'Afrique. 🌍
+      </div>
+      <div class="post-actions">
+        <button class="action" onclick="likePost(this)">♡ J'aime</button>
+        <button class="action" onclick="showMessage('Les commentaires seront bientôt disponibles.')">💬 Commenter</button>
+        <button class="action" onclick="showMessage('Merci de partager INNOVAFRICA !')">↗ Partager</button>
+      </div>
+    </article>
+
+    <article class="panel post">
+      <div class="post-head">
+        <div class="post-avatar">IN</div>
+        <div>
+          <div class="post-author">Espace Innovation</div>
+          <div class="small">Communauté INNOVAFRICA</div>
+        </div>
+      </div>
+      <div class="post-content">
+        Une idée peut commencer dans un petit village et devenir une
+        solution pour tout un continent. N'attendez pas les conditions
+        parfaites pour commencer !
+      </div>
+      <div class="post-actions">
+        <button class="action" onclick="likePost(this)">♡ J'aime</button>
+        <button class="action" onclick="showMessage('Les commentaires seront bientôt disponibles.')">💬 Commenter</button>
+        <button class="action" onclick="showMessage('Merci de partager INNOVAFRICA !')">↗ Partager</button>
+      </div>
+    </article>
+  </div>
+</main>
+
+<!-- COLONNE DROITE -->
+<aside class="right">
+  <div class="panel">
+    <div class="right-title">🚀 Opportunités</div>
+    <div class="opportunity">
+      <strong>Recherche de partenaires</strong>
+      <p>Développez vos idées avec d'autres entrepreneurs.</p>
+    </div>
+    <div class="opportunity">
+      <strong>Investissement</strong>
+      <p>Découvrez des projets qui cherchent des financements.</p>
+    </div>
+    <div class="opportunity">
+      <strong>Expertise et mentorat</strong>
+      <p>Partagez vos compétences et votre expérience.</p>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="right-title">💡 Explorer les domaines</div>
+    <div class="project-card">
+      <h3>Technologie</h3>
+      <p>Applications, intelligence artificielle et numérique.</p>
+    </div>
+    <div class="project-card">
+      <h3>Agriculture</h3>
+      <p>Agro-industrie et solutions agricoles.</p>
+    </div>
+    <div class="project-card">
+      <h3>Éducation</h3>
+      <p>Formation et innovation pédagogique.</p>
+    </div>
+    <div class="project-card">
+      <h3>Santé</h3>
+      <p>Innovations et solutions médicales.</p>
+    </div>
+  </div>
+</aside>
+
+</div>
+
+<div class="footer">
+  INNOVAFRICA © 2026 · CONNECT • INNOVATE • BUILD
+  <br>Construisons ensemble l'avenir de l'Afrique.
+</div>
+
+<script>
+function showMessage(message) {
+  alert(message);
+}
+
+function publishPost() {
+  const input = document.getElementById("postText");
+  const content = input.value.trim();
+
+  if (!content) {
+    alert("Écris quelque chose avant de publier.");
+    return;
+  }
+
+  const article = document.createElement("article");
+  article.className = "panel post";
+
+  const head = document.createElement("div");
+  head.className = "post-head";
+
+  const avatar = document.createElement("div");
+  avatar.className = "post-avatar";
+  avatar.textContent = "VO";
+
+  const author = document.createElement("div");
+  const name = document.createElement("div");
+  name.className = "post-author";
+  name.textContent = "Votre publication";
+
+  const date = document.createElement("div");
+  date.className = "small";
+  date.textContent = "À l'instant";
+
+  author.append(name, date);
+  head.append(avatar, author);
+
+  const body = document.createElement("div");
+  body.className = "post-content";
+  body.textContent = content;
+
+  const actions = document.createElement("div");
+  actions.className = "post-actions";
+  actions.innerHTML =
+    '<button class="action" onclick="likePost(this)">♡ J’aime</button>' +
+    '<button class="action" onclick="showMessage(\'Les commentaires seront bientôt disponibles.\')">💬 Commenter</button>' +
+    '<button class="action" onclick="showMessage(\'Merci de partager INNOVAFRICA !\')">↗ Partager</button>';
+
+  article.append(head, body, actions);
+  document.getElementById("feed").prepend(article);
+  input.value = "";
+  alert("Publication ajoutée à cette démonstration !");
+}
+
+function likePost(button) {
+  if (button.dataset.liked === "yes") {
+    button.dataset.liked = "no";
+    button.textContent = "♡ J'aime";
+  } else {
+    button.dataset.liked = "yes";
+    button.textContent = "♥ J'aime";
+  }
+}
+
+function navigate(section, element) {
+  document.querySelectorAll(".menu li").forEach(item => {
+    item.classList.remove("active");
+  });
+  element.classList.add("active");
+
+  if (section !== "Accueil") {
+    alert(section + " : ce module sera développé dans une prochaine étape.");
+  }
+}
+
+document.getElementById("search").addEventListener("input", function() {
+  const query = this.value.toLowerCase();
+  document.querySelectorAll(".post").forEach(post => {
+    post.style.display = post.textContent.toLowerCase().includes(query)
+      ? ""
+      : "none";
+  });
+});
+</script>
+
+</body>
+</html>
+
