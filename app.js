@@ -4,8 +4,8 @@
    ================================= */
 
 // 1. CONFIGURATION SUPABASE
-const SUPABASE_URL = "COLLE_ICI_TON_PROJECT_URL";
-const SUPABASE_KEY = "COLLE_ICI_TA_PUBLISHABLE_KEY";
+const SUPABASE_URL =  "https://kdrkrewsldpqzhgxvvra.supabase.co/rest/v1/"
+const SUPABASE_KEY = "sb_publishable_EYRcB-enxYPT5kIhfIUJRQ_KN1lD-za";
 
 // 2. CHARGEMENT DE SUPABASE
 const sdk = document.createElement("script");
